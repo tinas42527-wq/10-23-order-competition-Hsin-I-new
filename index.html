@@ -651,17 +651,50 @@ img{max-width:100%}
 #cv{display:block;width:100%;height:100%}
 
 </style>
+<style id="hud-clear-20261226">/* HUD 清楚小框（2026-12-26）：中文標籤、深色字、按鈕縮小一列完整顯示；僅 HUD */
+#hud{gap:10px;padding:5px 10px;flex-wrap:nowrap}
+#hud .hv{gap:1px;min-width:0;flex:0 1 auto}
+#hud .hl{font-size:11px;color:#8a4b21!important;font-weight:800;letter-spacing:.5px;white-space:nowrap;text-transform:none}
+#hud .hd{font-size:19px;color:#333876!important;line-height:1.1}
+#hud #lives-el{font-size:15px;letter-spacing:1px;color:#b45309!important;line-height:1.2}
+#hud #combo-el{font-size:12px;padding:2px 8px;color:#7a3c14!important}
+#hud #team-hud-name{font-size:16px;color:#333876!important;max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pause-bar{gap:5px;overflow:visible}
+#pause-bar .hbtn{height:32px;min-height:32px!important;padding:0 10px;font-size:12.5px;font-weight:800;color:#333876!important;border:1px solid #e8a878!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+#pause-bar .hbtn.teacher-link{background:linear-gradient(135deg,#ffd98a,#ffc46b)!important;border-color:#d99a2b!important;color:#4a3200!important}
+@media(max-width:1100px){
+ #hud{flex-wrap:wrap;gap:3px 12px}
+ #pause-bar{flex:1 1 100%;order:10;margin-left:0}
+ #pause-bar .hbtn{flex:1 1 0;min-width:0;padding:0 2px;font-size:12px}
+ #pause-bar .hbtn.teacher-link{flex:1.35 1 0}
+ #pause-bar .hbtn.admin-btn{flex:1.15 1 0}
+}
+@media(max-width:760px){
+ #hud{gap:3px 10px;padding:5px 7px}
+ #hud .hl{font-size:10.5px}
+ #hud .hd{font-size:17px}
+ #hud #lives-el{font-size:13px}
+ #hud #team-hud-name{font-size:15px}
+ #pause-bar{gap:4px}
+ #pause-bar .hbtn{font-size:11.5px;padding:0 1px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #hud{flex-wrap:nowrap;gap:8px;padding:4px 8px}
+ #pause-bar{flex:0 1 auto;order:0;margin-left:auto}
+ #pause-bar .hbtn{flex:0 1 auto;padding:0 7px;font-size:11.5px}
+}
+</style>
 </head>
 <body>
 
 <div id="play-page" class="page active">
   <div id="game-area">
     <div id="hud">
-      <div class="hv"><span class="hl">SCORE</span><span class="hd" id="sc-el">0</span></div>
-      <div class="hv"><span class="hl">COMBO</span><span id="combo-el">x1</span></div>
-      <div class="hv"><span class="hl">TIME LEFT</span><span class="hd" style="color:#c46a35"><span id="tm-el">60</span>s</span></div>
-      <div class="hv"><span class="hl">MONKEY LIVES</span><span id="lives-el">❤❤❤</span></div>
-      <div class="hv" id="team-hud"><span class="hl">NOW PLAYING</span><span id="team-hud-name"></span></div>
+      <div class="hv"><span class="hl">分數</span><span class="hd" id="sc-el">0</span></div>
+      <div class="hv"><span class="hl">連擊</span><span id="combo-el">x1</span></div>
+      <div class="hv"><span class="hl">剩餘時間</span><span class="hd" style="color:#c46a35"><span id="tm-el">60</span>s</span></div>
+      <div class="hv"><span class="hl">生命</span><span id="lives-el">❤❤❤</span></div>
+      <div class="hv" id="team-hud"><span class="hl">目前組別</span><span id="team-hud-name"></span></div>
       <div id="team-board"></div>
       <div id="pause-bar">
         <a class="hbtn teacher-link" href="./teacher.html">👩‍🏫 老師工具</a>
