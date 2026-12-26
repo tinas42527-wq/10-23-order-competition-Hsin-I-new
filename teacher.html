@@ -54,10 +54,22 @@ table.teacher-table{width:100%;border-collapse:collapse;min-width:560px;font-siz
 .teacher-danger{border-color:rgba(255,107,107,.55)!important;color:#ffaaaa!important;background:rgba(255,107,107,.08)!important}
 #teacher-print{display:none}
 @media(max-width:560px){.teacher-grid{grid-template-columns:1fr 1fr}.back{margin-left:0}}
+.lockbtn{margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:900;cursor:pointer;font-family:inherit}
+.top .back{margin-left:0}
+#lockOverlay{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#17113f,#0f0c29 55%,#123524);display:flex;align-items:center;justify-content:center;padding:20px}
+#lockOverlay[hidden]{display:none}
+.lockbox{width:min(380px,100%);background:rgba(8,6,30,.92);border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.lockbox .lic{font-size:44px}.lockbox h2{margin:8px 0 6px}.lockbox p{color:#cfc9ff;font-size:14px;line-height:1.6;margin-bottom:14px}
+.lockbox input{width:100%;background:#1a1640;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:12px;font-size:16px;min-height:48px;text-align:center;margin-bottom:10px}
+.lockbox button{width:100%;background:#FFD700;color:#241a00;border:0;border-radius:10px;padding:12px;font-weight:900;font-size:16px;min-height:48px;cursor:pointer;font-family:inherit}
+.lockbox a{display:inline-block;margin-top:12px;color:#ffe98a;font-weight:800;text-decoration:none}
+#lockErr{display:none;color:#ffaaaa;font-size:13px;margin:-2px 0 10px}
+body.locked .wrap{visibility:hidden}
 @media print{body>*{display:none!important}#teacher-print{display:block!important;color:#222;background:#fff;padding:24px;font-family:sans-serif}#teacher-print table{width:100%;border-collapse:collapse}#teacher-print th,#teacher-print td{border:1px solid #bbb;padding:7px;text-align:center}}
 </style></head><body>
+<div id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="lockbox"><div class="lic">🔒</div><h2 id="lockTitle">老師工具已鎖定</h2><p>遊戲可以自由玩；班級名單、分組與成績需要教師密碼才能查看和修改。</p><input id="lockInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div id="lockErr">密碼不正確，請再試一次</div><button type="button" id="lockOk">解鎖</button><br><a href="./index.html">🐒 先回遊戲</a></div></div>
 <div class="wrap">
-<div class="top"><div><h1>👩‍🏫 老師工具</h1><div class="sub">班級名單・隨機分組・成績彙整（與遊戲共用資料）</div></div><a class="back" href="./index.html">🐒 回遊戲</a></div>
+<div class="top"><div><h1>👩‍🏫 老師工具</h1><div class="sub">班級名單・隨機分組・成績彙整（與遊戲共用資料）</div></div><button class="lockbtn" id="lockBtn" type="button" onclick="lockTeacherPage()">🔒 鎖定</button><a class="back" href="./index.html">🐒 回遊戲</a></div>
 <div class="card">    <div class="pt" style="padding-top:10px">👩‍🏫 老師工具</div>
     <div class="ps teacher-box">
       <div class="pl">班級（可建立多個班級，自動保存）</div>
@@ -418,4 +430,19 @@ function initTeacherTools() {
 
 initTeacherTools();
 window.addEventListener('pageshow',()=>{teacherState=teacherLoadLocal();teacherRender();});
-</script></body></html>
+</script><script>
+(function(){
+ var KEY="tsl-teacher-mode";
+ function hash(str){var h=2166136261,t="tsl-teacher:"+str;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+ function unlocked(){try{return sessionStorage.getItem(KEY)==="1"}catch(e){return false}}
+ function apply(){var u=unlocked();document.body.classList.toggle("locked",!u);document.getElementById("lockOverlay").hidden=u;if(!u)setTimeout(function(){document.getElementById("lockInput").focus()},60)}
+ function submit(){var v=document.getElementById("lockInput").value.trim();
+  if(hash(v)===1318609527){try{sessionStorage.setItem(KEY,"1")}catch(e){}document.getElementById("lockErr").style.display="none";document.getElementById("lockInput").value="";apply()}
+  else{document.getElementById("lockErr").style.display="block";document.getElementById("lockInput").value="";document.getElementById("lockInput").focus()}}
+ window.lockTeacherPage=function(){try{sessionStorage.removeItem(KEY)}catch(e){}apply()};
+ document.getElementById("lockOk").addEventListener("click",submit);
+ document.getElementById("lockInput").addEventListener("keydown",function(e){if(e.key==="Enter")submit()});
+ apply();
+})();
+</script>
+</body></html>
