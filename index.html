@@ -28,7 +28,7 @@
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0f0c29;font-family:'Nunito',sans-serif;display:flex;height:100vh;overflow:hidden;align-items:stretch}
+body{background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);font-family:'Nunito',sans-serif;display:flex;height:100vh;overflow:hidden;align-items:stretch}
 
 /* 頁面切換控制 */
 .page{display:none;width:100%;height:100%}
@@ -36,7 +36,7 @@ body{background:#0f0c29;font-family:'Nunito',sans-serif;display:flex;height:100v
 
 /* ── 遊戲區 ── */
 #game-area{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
-#hud{display:flex;align-items:center;gap:16px;padding:8px 16px;background:rgba(10,8,40,0.9);border-bottom:1px solid rgba(255,215,0,0.2);flex-shrink:0}
+#hud{display:flex;align-items:center;gap:16px;padding:8px 16px;background:linear-gradient(90deg,#ffe8d6,#ffdcc4 55%,#ffd2b0);border-bottom:1px solid rgba(255,215,0,0.2);flex-shrink:0}
 .hv{display:flex;flex-direction:column;align-items:center}
 .hl{font-size:10px;color:#888;letter-spacing:1px;text-transform:uppercase}
 .hd{font-size:22px;font-weight:900;color:#FFD700;line-height:1}
@@ -76,7 +76,7 @@ canvas{display:block;width:100%;height:100%}
 @keyframes blink { 50% { opacity: 0.3; } }
 
 /* 覆蓋層（開始與結束畫面） */
-#ov{position:absolute;inset:0;background:rgba(8,6,30,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
+#ov{position:absolute;inset:0;background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
 #ov h1{font-size:42px;font-weight:900;color:#FFD700;margin-bottom:6px}
 #ov .sub{color:#aaa;font-size:15px;margin-bottom:20px}
 .fscore{font-size:68px;font-weight:900;color:#fff;line-height:1}
@@ -88,7 +88,7 @@ canvas{display:block;width:100%;height:100%}
 
 /* 🃏 詞彙預習模式專用樣式 */
 #preview-overlay {
-  position: absolute; inset: 0; background: rgba(10,8,35,0.96);
+  position: absolute; inset: 0; background: linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);
   display: none; flex-direction: column; align-items: center; justify-content: flex-start;
   z-index: 60; padding: 30px 20px; overflow-y: auto;
 }
@@ -132,7 +132,7 @@ canvas{display:block;width:100%;height:100%}
 .review-list { font-size: 14px; color: #ddd; max-height: 80px; overflow-y: auto; line-height: 1.5; }
 
 /* ── 側邊控制台 ── */
-#panel{width:var(--panel-w,260px);min-width:200px;flex-shrink:0;background:rgba(8,6,30,0.95);border-left:1px solid rgba(255,215,0,0.15);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+#panel{width:var(--panel-w,260px);min-width:200px;flex-shrink:0;background:rgba(255,255,255,.96);border-left:1px solid rgba(255,215,0,0.15);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
 .pt{font-size:11px;font-weight:900;color:#FFD700;letter-spacing:2px;padding:12px 14px 6px;text-transform:uppercase;border-bottom:1px solid rgba(255,215,0,0.1);flex-shrink:0}
 .ps{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.06)}
 .pl{font-size:11px;color:#888;margin-bottom:5px;letter-spacing:.5px}
@@ -157,7 +157,7 @@ input::placeholder {color:rgba(255,255,255,0.45)}
 .stat-l{font-size:10px;color:#666;margin-top:1px}
 
 /* ── 後端管理介面 ── */
-#admin-page{background:#0a0828;color:#fff;padding:20px;flex-direction:column;overflow-y:auto}
+#admin-page{background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);color:#fff;padding:20px;flex-direction:column;overflow-y:auto}
 .admin-header{display:flex;align-items:center;border-bottom:2px solid rgba(255,215,0,0.3);padding-bottom:15px;margin-bottom:20px;flex-wrap:wrap;gap:15px;justify-content:space-between}
 .admin-title{font-size:24px;font-weight:900;color:#FFD700}
 .admin-grid{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
@@ -340,9 +340,9 @@ button,select,input{touch-action:manipulation}
 #panel-toggle{display:inline-flex!important;align-items:center;justify-content:center}
 #panel{display:none!important}
 body.settings-open #game-area{display:none!important}
-body.settings-open #panel{display:flex!important;position:fixed;inset:0;z-index:300;width:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;height:100dvh;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden;background:#0a0828;border:none;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
+body.settings-open #panel{display:flex!important;position:fixed;inset:0;z-index:300;width:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;height:100dvh;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden;background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);border:none;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
 body.settings-open #panel>*{width:min(760px,100%);flex-shrink:0}
-#panel .settings-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px 12px;background:#0a0828;border-bottom:1px solid rgba(255,215,0,.25)}
+#panel .settings-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px 12px;background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);border-bottom:1px solid rgba(255,215,0,.25)}
 #panel .settings-head .st{font-size:18px;font-weight:900;color:#FFD700;white-space:nowrap}
 #panel .settings-close{background:#FFD700;border:none;color:#241a00;font-family:inherit;font-size:14px;font-weight:900;padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:44px}
 #pause-bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -387,7 +387,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ll-tip{color:var(--muted);border-top-color:var(--line)} .ll-keyhint{color:var(--muted)}
 .ll-judge .ok{background:linear-gradient(135deg,#57b98a,#2f8f62)} .ll-judge .ng{background:linear-gradient(135deg,#f6d97b,#e8b95d)}
 /* 開始/結算覆蓋層 */
-#ov{background:linear-gradient(160deg,rgba(244,249,232,.95),rgba(243,239,255,.95) 55%,rgba(234,247,240,.95))}
+#ov{background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%)}
 #ov h1{color:var(--pink);background:linear-gradient(120deg,#f7c8a0,#f7c8a0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #ov .sub{color:var(--muted)} .fscore{color:var(--ink)} .flab{color:var(--muted)}
 .gbtn{background:linear-gradient(135deg,#ffdcc4,#ffdcc4);color:#333876;border-radius:999px;box-shadow:0 6px 18px rgba(255,210,176,.45)}
@@ -402,7 +402,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .team-champ{color:var(--pink)}
 #touch-hint{background:rgba(255,255,255,.94);color:var(--ink);border:1px solid #ffdcc4;box-shadow:0 6px 16px rgba(247,200,160,.25)}
 /* 詞彙預習 */
-#preview-overlay{background:linear-gradient(160deg,#fff6ec,#fff6ec 55%,#fff6ec)}
+#preview-overlay{background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%)}
 .preview-header h2{color:var(--pink)} .preview-header p{color:var(--muted)}
 .tbtn{background:#fff6ec;border:1px solid #ffdcc4;color:#4b586b;box-shadow:0 2px 8px rgba(247,200,160,.12)}
 .tbtn:hover{background:linear-gradient(135deg,#ffdcc4,#ffe8d6);border-color:#ffdcc4;color:#4b586b}
@@ -417,8 +417,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .flashcard.flipped::after{color:var(--pink);background:#fff6ec}
 /* 設定面板 */
 #panel{background:rgba(255,251,253,.98);border-left:1px solid var(--line)}
-body.settings-open #panel{background:linear-gradient(160deg,#fff6ec,#fff6ec 55%,#fff6ec)!important}
-#panel .settings-head{background:rgba(244,249,232,.97);border-bottom:1px solid var(--line)}
+body.settings-open #panel{background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%)!important}
+#panel .settings-head{background:rgba(255,246,236,.97);border-bottom:1px solid var(--line)}
 #panel .settings-head .st{color:var(--pink)}
 #panel .settings-close{background:linear-gradient(135deg,#ffdcc4,#ffdcc4);color:#333876;box-shadow:0 4px 12px rgba(255,210,176,.4)}
 .pt{color:var(--pink);letter-spacing:1.5px;border-bottom-color:var(--line2)}
@@ -446,7 +446,7 @@ input::placeholder,textarea::placeholder{color:#c46a35!important}
 .teacher-table td:first-child{color:var(--ink)}
 .teacher-danger{border-color:#e8b95d!important;color:#92400e!important;background:#fffbeb!important}
 /* 後端管理 */
-#admin-page{background:linear-gradient(160deg,#fff6ec,#fff6ec 55%,#fff6ec);color:var(--ink)}
+#admin-page{background:linear-gradient(160deg,#fff6ec 0%,#ffe8d6 52%,#ffdcc4 100%);color:var(--ink)}
 .admin-header{border-bottom:2px solid #ffe8d6} .admin-title{color:var(--pink)}
 .admin-box{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(247,200,160,.13)}
 .admin-box h3{color:#4b586b;border-bottom:1px dashed #ffe8d6}
@@ -611,7 +611,7 @@ span[style*="rgba(76,175,80"]{background:linear-gradient(135deg,#ffe8d6,#ffdcc4)
 #lesson-modal>div{background:linear-gradient(135deg,#fff6ec,#ffe8d6)!important;border-color:#ffd2b0!important}
 #img-modal>div{background:linear-gradient(135deg,#fff6ec,#ffe8d6)!important;border-color:#ffd2b0!important}
 [id^="sentence-card-"]{background:linear-gradient(150deg,#fff6ec,#fff6ec 38%,#fff6ec 72%,#fff6ec)!important;border-color:#ffdcc4!important}
-#unit-video-player>div{background:linear-gradient(135deg,#aeddc0,#cdbcf0)!important;color:#1f4d3a!important}
+#unit-video-player>div{background:linear-gradient(135deg,#ffe8d6,#ffdcc4)!important;color:#1f4d3a!important}
 #unit-video-player>div>div:first-child{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.35))!important}
 /* 裁切工具（紅框/把手為功能辨識，僅柔化填色） */
 .crop-handle{background:linear-gradient(135deg,#fdf0bc,#f9e29c)!important}
@@ -2188,8 +2188,8 @@ function draw() {
   }
 }
 function drawBG(){
-  const _sky=ctx.createLinearGradient(0,0,0,H*.74);_sky.addColorStop(0,'#ffeef6');_sky.addColorStop(.55,'#e3f0fd');_sky.addColorStop(1,'#eaf7ef');ctx.fillStyle=_sky;ctx.fillRect(0,0,W,H*.74);
-  ctx.fillStyle='rgba(147,197,232,.5)';
+  const _sky=ctx.createLinearGradient(0,0,0,H*.74);_sky.addColorStop(0,'#fff6ec');_sky.addColorStop(.55,'#ffe8d6');_sky.addColorStop(1,'#ffdcc4');ctx.fillStyle=_sky;ctx.fillRect(0,0,W,H*.74);
+  ctx.fillStyle='rgba(255,210,176,.55)';
   [[.07,.09],[.18,.04],[.38,.12],[.55,.03],[.72,.09],[.88,.05],[.95,.14],[.04,.18],[.28,.07],[.62,.16],[.83,.11]].forEach(([fx,fy])=>{ctx.beginPath();ctx.arc(fx*W,fy*H,1.3,0,Math.PI*2);ctx.fill();});
   const _bs=balloonScale();ctx.fillStyle='rgba(255,217,138,.35)';ctx.beginPath();ctx.arc(W*.9,H*.1,30*_bs,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(W*.9,H*.1,20*_bs,0,Math.PI*2);ctx.fill();
   [[.12,.2,.7],[.45,.15,.9],[.78,.22,.65]].forEach(([fx,fy,s])=>drawCloud(fx*W,fy*H,s*_bs));
