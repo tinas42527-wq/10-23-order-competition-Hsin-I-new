@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🐒 猴子射氣球 — 手語學習系統 v2.5.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <!-- Firebase SDK -->
@@ -234,6 +234,77 @@ table.tb{border-collapse:collapse;min-width:300px}
 .tmembers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:80%;max-height:20vh;overflow-y:auto;margin-bottom:4px}
 .tmembers span{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;border-radius:14px;padding:3px 12px;font-size:14px;font-weight:700}
 .team-champ{font-size:30px;font-weight:900;color:#FFD700;margin:4px 0 2px;text-align:center}
+
+/* ── 📱 響應式：電腦／平板／手機 ── */
+html,body{width:100%;max-width:100%;height:100dvh;overscroll-behavior:none}
+#play-page{min-width:0;min-height:0}
+#cv-wrap{min-height:0;min-width:0}
+#cv{touch-action:none;-webkit-tap-highlight-color:transparent}
+#panel-toggle{display:none}
+#touch-hint{display:none;position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;background:rgba(8,6,30,.72);color:#fff;border:1px solid rgba(255,215,0,.35);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
+@media(pointer:coarse){#touch-hint{display:block}}
+button,select,input{touch-action:manipulation}
+@media(max-width:1100px){
+  #panel{width:min(var(--panel-w,280px),34vw);min-width:220px}
+  #hud{gap:10px;padding:8px 12px;flex-wrap:wrap}
+  #pause-bar{margin-left:auto}
+  .card-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #live-learning-box{width:min(240px,calc(100% - 24px))}
+  .hbtn,.pbtn,.tbtn,.abtn{min-height:44px}
+  .cat-pill{min-height:36px;display:inline-flex;align-items:center}
+  input[type=range]{height:32px}
+}
+@media(max-width:760px){
+  #play-page{flex-direction:column}
+  #game-area{flex:1 1 auto;min-height:0;width:100%}
+  #panel{order:2;width:100%;min-width:0;max-height:42dvh;flex:0 1 auto;border-left:none;border-top:1px solid rgba(255,215,0,.25);padding-bottom:env(safe-area-inset-bottom)}
+  #panel.panel-collapsed{display:none}
+  #panel-toggle{display:inline-flex;align-items:center;justify-content:center}
+  #hud{gap:6px 10px;padding:6px 8px}
+  .hl{font-size:8px}.hd{font-size:17px}#lives-el{font-size:14px;letter-spacing:1px}
+  #team-hud-name{font-size:15px}
+  #pause-bar{gap:5px;margin-left:auto}
+  .hbtn{font-size:12px;padding:6px 9px;border-radius:9px}
+  .hbtn.admin-btn{max-width:118px;white-space:normal;line-height:1.15}
+  #team-board{order:5;flex-basis:100%;max-height:44px}
+  #ov{padding:18px 14px;overflow-y:auto;text-align:center}
+  #ov h1{font-size:clamp(30px,9vw,42px);line-height:1.15}
+  #ov .sub{font-size:14px;margin-bottom:12px}
+  .fscore{font-size:52px}
+  .gbtn{width:min(92vw,360px);padding:14px 18px;margin:6px auto;display:block}
+  .gbtn.preview-btn{margin-right:auto}
+  #preview-overlay{padding:16px 12px calc(20px + env(safe-area-inset-bottom))}
+  .preview-header h2{font-size:24px}.preview-header p{font-size:13px}
+  .card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .flashcard{height:118px}.flashcard .c-emoji{font-size:34px}.flashcard .c-word{font-size:15px;max-width:94%;overflow-wrap:anywhere}
+  #live-learning-box{top:10px;right:10px;padding:12px;zoom:1}
+  .ll-emoji{font-size:42px}.ll-word{font-size:22px}.ll-judge button{min-height:48px}
+  .ll-keyhint{display:none}
+  select,input[type=text],input[type=number],.adm-select-input{font-size:16px;min-height:44px}
+  #admin-page{padding:12px 10px calc(96px + env(safe-area-inset-bottom));overflow-x:hidden}
+  .admin-title{font-size:20px}.admin-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .admin-box{padding:12px;min-width:0}.inline-grid{grid-template-columns:1fr 1fr}
+  .category-card-body{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .word-table{min-width:520px}
+  #batch-toolbar{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:10px 12px;flex-wrap:wrap;gap:8px}
+  .batch-actions{flex-wrap:wrap;width:100%}.batch-actions select{flex:1 1 140px;width:auto!important}
+  table.tb{min-width:260px}.tb th,.tb td{padding:6px 8px}
+}
+@media(max-width:420px){
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hbtn.admin-btn{max-width:92px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #play-page{flex-direction:row}
+  #panel{order:0;width:min(260px,36vw);min-width:210px;max-height:none;border-top:none;border-left:1px solid rgba(255,215,0,.15)}
+  #panel.panel-collapsed{display:none}
+  #panel-toggle{display:inline-flex;align-items:center;justify-content:center}
+  #hud{gap:8px;padding:5px 10px;flex-wrap:nowrap;overflow-x:auto}
+  .hd{font-size:17px}#lives-el{font-size:14px}
+  #ov h1{font-size:30px}.gbtn{padding:10px 24px}
+  #live-learning-box{top:8px;right:8px;padding:10px}.ll-emoji{font-size:34px;margin:2px 0}
+  .card-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -248,6 +319,7 @@ table.tb{border-collapse:collapse;min-width:300px}
       <div class="hv" id="team-hud"><span class="hl">NOW PLAYING</span><span id="team-hud-name"></span></div>
       <div id="team-board"></div>
       <div id="pause-bar">
+        <button class="hbtn" id="panel-toggle" onclick="togglePanel()" aria-expanded="true">⚙️ 設定</button>
         <button class="hbtn" id="pp-btn" onclick="togglePause()">⏸ 暫停</button>
         <button class="hbtn" onclick="panelReset()">🔄 重置</button>
         <button class="hbtn admin-btn" onclick="switchPage('admin')">⚙️ 詞彙資料庫管理後台</button>
@@ -255,6 +327,7 @@ table.tb{border-collapse:collapse;min-width:300px}
     </div>
     <div id="cv-wrap">
       <canvas id="cv"></canvas>
+      <div id="touch-hint">👆 拖曳移動猴子・點氣球射擊</div>
       
       <div id="preview-overlay">
         <div class="preview-header">
@@ -291,7 +364,7 @@ table.tb{border-collapse:collapse;min-width:300px}
       <div id="ov">
         <h1>🐒 猴子射氣球</h1>
         <p class="sub">射中氣球，學習手語！</p>
-        <p style="color:#666;font-size:12px;margin-bottom:20px">W / S / A / D 或 方向鍵 移動猴子 &nbsp;|&nbsp; 滑鼠點擊射飛鏢</p>
+        <p style="color:#666;font-size:12px;margin-bottom:20px">電腦：WASD／方向鍵移動・滑鼠點擊射擊<br>手機／平板：拖曳移動猴子・點氣球射擊</p>
         <div>
           <button class="gbtn preview-btn" onclick="openPreview()">🃏 預習本次詞彙</button>
           <button class="gbtn" id="main-btn" onclick="isWeaknessMode=false; startGame();">直接開始遊戲</button>
@@ -467,15 +540,40 @@ let W, H;
 function resize() {
   const wrap = document.getElementById('cv-wrap');
   if(!wrap) return;
-  W = wrap.clientWidth || window.innerWidth - 260; // 備用安全寬度
-  H = wrap.clientHeight || window.innerHeight - 50; // 備用安全高度
-  cv.width = W;
-  cv.height = H;
+  W = Math.max(280, wrap.clientWidth || window.innerWidth);
+  H = Math.max(320, wrap.clientHeight || window.innerHeight - 50);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr);
+  cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  try { // 首次 resize 時 monkey 尚未宣告（TDZ），需保護
+    if (monkey.x) {
+      monkey.x = Math.max(40, Math.min(W - 40, monkey.x));
+      monkey.y = Math.max(100, Math.min(H - 65, monkey.y));
+    }
+  } catch(e) {}
+}
+function togglePanel() {
+  const panel = document.getElementById('panel');
+  const collapsed = panel.classList.toggle('panel-collapsed');
+  const btn = document.getElementById('panel-toggle');
+  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
+  requestAnimationFrame(resize);
 }
 
 // 首次加載與監聽
 resize();
 window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(document.getElementById('cv-wrap'));
+// 手機直向預設收起控制面板，讓遊戲區最大；按「⚙️ 設定」展開
+if (window.matchMedia('(max-width:760px)').matches) {
+  document.getElementById('panel').classList.add('panel-collapsed');
+  const _pt = document.getElementById('panel-toggle');
+  if (_pt) _pt.setAttribute('aria-expanded', 'false');
+  requestAnimationFrame(resize);
+}
 // 增加安全延遲，防止某些瀏覽器載入時 DOM 元件尚未穩定計算完畢
 setTimeout(resize, 100);
 
@@ -1386,6 +1484,51 @@ cv.addEventListener('mousedown', e => {
   const r = cv.getBoundingClientRect();
   fireDart((e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height));
 });
+// ── 📱 觸控：拖曳移動猴子、輕點射擊、第二指點按射擊 ──
+const _touchPointers = new Map();
+function _canvasPoint(e) {
+  const r = cv.getBoundingClientRect();
+  return { x:(e.clientX-r.left)*(W/r.width), y:(e.clientY-r.top)*(H/r.height) };
+}
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return; // 滑鼠沿用上方 mousedown
+  e.preventDefault();
+  const pt = _canvasPoint(e);
+  mouseX = pt.x; mouseY = pt.y;
+  if (_touchPointers.size >= 1) { // 已有一指拖曳時，第二指輕點直接射擊
+    if (game.running && !isHitPaused && !cfg.paused) fireDart(pt.x, pt.y);
+    return;
+  }
+  _touchPointers.set(e.pointerId, { startX:pt.x, startY:pt.y, x:pt.x, y:pt.y, t:performance.now(), dragging:false });
+  try { cv.setPointerCapture(e.pointerId); } catch(err) {}
+}, { passive:false });
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse') return;
+  const rec = _touchPointers.get(e.pointerId);
+  if (!rec) return;
+  e.preventDefault();
+  const pt = _canvasPoint(e);
+  rec.x = pt.x; rec.y = pt.y; mouseX = pt.x; mouseY = pt.y;
+  if (Math.hypot(pt.x-rec.startX, pt.y-rec.startY) > 12) rec.dragging = true;
+  if (rec.dragging) { window._touchTarget = pt; window._touchDragging = true; }
+}, { passive:false });
+function _touchEnd(e, cancelled) {
+  if (e.pointerType === 'mouse') return;
+  const rec = _touchPointers.get(e.pointerId);
+  _touchPointers.delete(e.pointerId);
+  window._touchDragging = false;
+  if (!rec || cancelled) return;
+  e.preventDefault();
+  const pt = _canvasPoint(e);
+  if (!rec.dragging && performance.now()-rec.t < 500) {
+    if (game.running && !isHitPaused && !cfg.paused) fireDart(pt.x, pt.y);
+  } else {
+    window._touchTarget = pt; // 放開後猴子走到最後位置
+  }
+}
+cv.addEventListener('pointerup', e => _touchEnd(e,false), { passive:false });
+cv.addEventListener('pointercancel', e => _touchEnd(e,true), { passive:false });
+
 
 function rnd(a,b) { return Math.random()*(b-a)+a; }
 
@@ -1498,7 +1641,7 @@ function panelReset() {
   ov.innerHTML = `
     <h1>🐒 猴子射氣球</h1>
     <p class="sub">射中氣球，學習手語！</p>
-    <p style="color:#666;font-size:12px;margin-bottom:20px">W / S / A / D 或 方向鍵 移動猴子 &nbsp;|&nbsp; 滑鼠點擊射飛鏢</p>
+    <p style="color:#666;font-size:12px;margin-bottom:20px">電腦：WASD／方向鍵移動・滑鼠點擊射擊<br>手機／平板：拖曳移動猴子・點氣球射擊</p>
     <div>
       <button class="gbtn preview-btn" onclick="openPreview()">🃏 預習本次詞彙</button>
       <button class="gbtn" id="main-btn" onclick="isWeaknessMode=false; startGame();">直接開始遊戲</button>
@@ -1604,7 +1747,19 @@ function update(dt) {
   if(md){monkey.y+=monkey.speed*dt;}
   monkey.x=Math.max(40,Math.min(W-40,monkey.x));
   monkey.y=Math.max(100,Math.min(H-65,monkey.y));
-  if(ml||mr||mu||md){monkey.arm+=0.13*dt*monkey.armDir;if(Math.abs(monkey.arm)>.35)monkey.armDir*=-1;}
+  let touchMoving=false;
+  if (window._touchTarget) {
+    const tx=Math.max(40,Math.min(W-40,window._touchTarget.x));
+    const ty=Math.max(100,Math.min(H-65,window._touchTarget.y));
+    const dx=tx-monkey.x, dy=ty-monkey.y, dist=Math.hypot(dx,dy);
+    if (dist>4) {
+      const step=Math.min(dist, monkey.speed*2.2*dt);
+      monkey.x+=dx/dist*step; monkey.y+=dy/dist*step;
+      if (Math.abs(dx)>2) monkey.facing=dx>0?1:-1;
+      touchMoving=true;
+    } else if (!window._touchDragging) window._touchTarget=null;
+  }
+  if(ml||mr||mu||md||touchMoving){monkey.arm+=0.13*dt*monkey.armDir;if(Math.abs(monkey.arm)>.35)monkey.armDir*=-1;}
   else monkey.arm*=.88;
   if(monkey.shootT>0)monkey.shootT-=dt;
   if(game.comboT>0){game.comboT-=dt;if(game.comboT<=0){game.combo=0;document.getElementById('combo-el').style.display='none';}}
