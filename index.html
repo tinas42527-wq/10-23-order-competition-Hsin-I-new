@@ -349,6 +349,16 @@ body.settings-open #panel>*{width:min(760px,100%);flex-shrink:0}
 #pause-bar::-webkit-scrollbar{display:none}
 .hbtn{white-space:nowrap!important;flex-shrink:0}
 .hbtn.admin-btn{max-width:none!important}
+
+/* 📱 依裝置縮放：HUD 按鈕一列不換行 */
+@media(max-width:1100px){#hud{flex-wrap:wrap}#pause-bar{flex:1 1 100%;order:10;margin-left:0}#pause-bar .hbtn{flex:1 1 0;min-width:0;text-align:center;justify-content:center;padding:7px 4px;font-size:12.5px}}
+@media(max-width:760px){
+ #hud{gap:4px 12px;padding:6px 8px}
+ #pause-bar{gap:5px}
+ #pause-bar .hbtn{font-size:11.5px;padding:7px 2px;min-height:40px;border-radius:9px}
+ #touch-hint{font-size:11.5px;padding:6px 10px;bottom:max(8px,env(safe-area-inset-bottom));max-width:92vw}
+}
+@media(min-width:761px) and (max-width:1100px){#pause-bar .hbtn{font-size:12.5px;padding:7px 6px}}
 </style>
 </head>
 <body>
@@ -367,7 +377,7 @@ body.settings-open #panel>*{width:min(760px,100%);flex-shrink:0}
         <button class="hbtn" id="panel-toggle" onclick="togglePanel()" aria-expanded="false">⚙️ 設定</button>
         <button class="hbtn" id="pp-btn" onclick="togglePause()">⏸ 暫停</button>
         <button class="hbtn" onclick="panelReset()">🔄 重置</button>
-        <button class="hbtn admin-btn" onclick="switchPage('admin')">⚙️ 詞彙資料庫管理後台</button>
+        <button class="hbtn admin-btn" onclick="switchPage('admin')">⚙️ 詞彙後台</button>
       </div>
     </div>
     <div id="cv-wrap">
@@ -597,6 +607,20 @@ body.settings-open #panel>*{width:min(760px,100%);flex-shrink:0}
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 let W, H;
+/* 依畫布大小決定實體大小：手機小、平板中、電腦原尺寸 */
+function entityScale(){
+  if(!W||!H)return 2;
+  let s;
+  if(W<=520)s=1.08+(W-320)/200*0.18;          // 手機約 1.08–1.26
+  else if(W<=900)s=1.38+(W-520)/380*0.30;     // 平板約 1.38–1.68
+  else s=1.82+Math.min(1,(W-900)/500)*0.18;   // 電腦約 1.82–2.0
+  s*=Math.max(.72,Math.min(1,H/620));          // 橫向矮畫面再縮小
+  return Math.max(.82,Math.min(2,s));
+}
+function balloonScale(){const e=entityScale();return e<=1.3?0.72:e<=1.75?0.86:1;}
+function monkeyMarginX(){return Math.round(38*entityScale());}
+function monkeyTop(){return Math.round(58*entityScale());}
+function monkeyBottom(){return Math.round(34*entityScale());}
 
 function resize() {
   const wrap = document.getElementById('cv-wrap');
@@ -609,9 +633,10 @@ function resize() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   try { // 首次 resize 時 monkey 尚未宣告（TDZ），需保護
     if (monkey.x) {
-      monkey.x = Math.max(40, Math.min(W - 40, monkey.x));
-      monkey.y = Math.max(100, Math.min(H - 65, monkey.y));
+      monkey.x = Math.max(monkeyMarginX(), Math.min(W - monkeyMarginX(), monkey.x));
+      monkey.y = Math.max(monkeyTop(), Math.min(H - monkeyBottom(), monkey.y));
     }
+    if (typeof balloons !== 'undefined') balloons.forEach(b=>{if(b.baseR)b.r=Math.max(15,Math.round(b.baseR*balloonScale()));});
   } catch(e) {}
 }
 function openSettings(){document.body.classList.add('settings-open');var b=document.getElementById('panel-toggle');if(b)b.setAttribute('aria-expanded','true');var p=document.getElementById('panel');if(p)p.scrollTop=0;}
@@ -1521,7 +1546,7 @@ cv.addEventListener('mousemove', e => {
   mouseY = (e.clientY - r.top) * (H / r.height);
 });
 function fireAtMouse() {
-  if (mouseX === null) { fireDart(monkey.x + monkey.facing*56, -100); return; } // 尚未移動滑鼠：朝正上方
+  if (mouseX === null) { fireDart(monkey.x + monkey.facing*28*entityScale(), -100); return; } // 尚未移動滑鼠：朝正上方
   let tx = mouseX, ty = mouseY;
   for (const b of balloons) { // 滑鼠停在氣球上：直接瞄準氣球中心
     if (!b.pop && Math.hypot(mouseX - b.x, mouseY - b.y) < b.r + 10) { tx = b.x; ty = b.y; break; }
@@ -1591,7 +1616,7 @@ function startGame() {
   teacherRecorded = false; teacherLastNote = '';
   resize(); // 核心修正：啟動時強制重新測量畫布大小，避免抓到 0x0 寬高
   
-  monkey.x = W/2; monkey.y = H - 65; monkey.arm = 0; monkey.shootT = 0;
+  monkey.x = W/2; monkey.y = H - monkeyBottom(); monkey.arm = 0; monkey.shootT = 0;
   balloons=[]; darts=[]; particles=[]; floats=[];
   game.score=0; game.combo=0; game.comboT=0;
   game.lives = cfg.maxLives; game.timeLeft = cfg.timeLimit; game.spawnAcc=0;
@@ -1717,7 +1742,7 @@ function updLives() {
 }
 
 function fireDart(tx, ty) {
-  const ox = monkey.x + monkey.facing*56, oy = monkey.y - 56;
+  const _es=entityScale(), ox = monkey.x + monkey.facing*28*_es, oy = monkey.y - 28*_es;
   const dx = tx-ox, dy = ty-oy, len = Math.sqrt(dx*dx+dy*dy)||1;
   darts.push({x:ox,y:oy,vx:dx/len*20,vy:dy/len*20,trail:[],hit:false});
   if(dx!==0) monkey.facing = dx>0?1:-1; monkey.shootT = 18;
@@ -1727,10 +1752,10 @@ function spawnBalloon() {
   const ws = getWords();
   if (!ws.length) return;
   const wd = ws[Math.floor(rnd(0,ws.length))];
-  const r = Math.floor(rnd(24,40));
+  const baseR = Math.floor(rnd(24,40)); const r = Math.max(15,Math.round(baseR*balloonScale()));
   const spd = rnd(0.65,1.7)*cfg.spd;
   const COLS = ['#FF5B5B','#FF9F1C','#FFDE3D','#4BC97A','#5B9FFF','#C47BFF','#FF80C8','#FFB347'];
-  balloons.push({x:rnd(r+15,W-r-15),y:H+r+10,r,color:COLS[Math.floor(rnd(0,COLS.length))],vy:-spd,vx:rnd(-0.5,0.5),wobble:rnd(0,Math.PI*2),word:wd,pop:false,popT:0,escaped:false});
+  balloons.push({x:rnd(r+15,W-r-15),y:H+r+10,r,baseR,color:COLS[Math.floor(rnd(0,COLS.length))],vy:-spd,vx:rnd(-0.5,0.5),wobble:rnd(0,Math.PI*2),word:wd,pop:false,popT:0,escaped:false});
 }
 
 function spawnParts(x,y,color) {
@@ -1800,12 +1825,12 @@ function update(dt) {
   if(mr){monkey.x+=monkey.speed*dt;monkey.facing=1;}
   if(mu){monkey.y-=monkey.speed*dt;}
   if(md){monkey.y+=monkey.speed*dt;}
-  monkey.x=Math.max(40,Math.min(W-40,monkey.x));
-  monkey.y=Math.max(100,Math.min(H-65,monkey.y));
+  monkey.x=Math.max(monkeyMarginX(),Math.min(W-monkeyMarginX(),monkey.x));
+  monkey.y=Math.max(monkeyTop(),Math.min(H-monkeyBottom(),monkey.y));
   let touchMoving=false;
   if (window._touchTarget) {
-    const tx=Math.max(40,Math.min(W-40,window._touchTarget.x));
-    const ty=Math.max(100,Math.min(H-65,window._touchTarget.y));
+    const tx=Math.max(monkeyMarginX(),Math.min(W-monkeyMarginX(),window._touchTarget.x));
+    const ty=Math.max(monkeyTop(),Math.min(H-monkeyBottom(),window._touchTarget.y));
     const dx=tx-monkey.x, dy=ty-monkey.y, dist=Math.hypot(dx,dy);
     if (dist>4) {
       const step=Math.min(dist, monkey.speed*2.2*dt);
@@ -1886,15 +1911,15 @@ function drawBG(){
   ctx.fillStyle='#0f0c29';ctx.fillRect(0,0,W,H*.74);
   ctx.fillStyle='rgba(255,255,255,.55)';
   [[.07,.09],[.18,.04],[.38,.12],[.55,.03],[.72,.09],[.88,.05],[.95,.14],[.04,.18],[.28,.07],[.62,.16],[.83,.11]].forEach(([fx,fy])=>{ctx.beginPath();ctx.arc(fx*W,fy*H,1.3,0,Math.PI*2);ctx.fill();});
-  ctx.fillStyle='#FFF9C4';ctx.beginPath();ctx.arc(W*.9,H*.1,20,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#0f0c29';ctx.beginPath();ctx.arc(W*.9+8,H*.1-6,16,0,Math.PI*2);ctx.fill();
-  [[.12,.2,.7],[.45,.15,.9],[.78,.22,.65]].forEach(([fx,fy,s])=>drawCloud(fx*W,fy*H,s));
+  const _bs=balloonScale();ctx.fillStyle='#FFF9C4';ctx.beginPath();ctx.arc(W*.9,H*.1,20*_bs,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#0f0c29';ctx.beginPath();ctx.arc(W*.9+8*_bs,H*.1-6*_bs,16*_bs,0,Math.PI*2);ctx.fill();
+  [[.12,.2,.7],[.45,.15,.9],[.78,.22,.65]].forEach(([fx,fy,s])=>drawCloud(fx*W,fy*H,s*_bs));
   ctx.fillStyle='#2d5a1b';ctx.fillRect(0,H*.74,W,H*.26);
   ctx.fillStyle='#3a7023';ctx.fillRect(0,H*.74,W,16);
   ctx.fillStyle='#245218';ctx.fillRect(0,H-20,W,20);
-  [.07,.15,.82,.9].forEach((fx,i)=>drawTree(fx*W,H*.74+2,42+i%2*10));
-  ctx.fillStyle='#8B6914';ctx.fillRect(W/2-46,H-23,92,11);
-  ctx.fillStyle='#6B4F0D';ctx.fillRect(W/2-42,H-12,84,6);
+  [.07,.15,.82,.9].forEach((fx,i)=>drawTree(fx*W,H*.74+2,(42+i%2*10)*_bs));
+  ctx.fillStyle='#8B6914';ctx.fillRect(W/2-46*_bs,H-23*_bs,92*_bs,11*_bs);
+  ctx.fillStyle='#6B4F0D';ctx.fillRect(W/2-42*_bs,H-12*_bs,84*_bs,6*_bs);
 }
 function drawCloud(x,y,s){
   ctx.fillStyle='rgba(255,255,255,.1)';
@@ -1907,7 +1932,7 @@ function drawTree(x,base,sz){
 }
 function drawMonkey(){
   const mx=monkey.x,my=monkey.y,f=monkey.facing,sh=monkey.shootT>0;
-  ctx.save();ctx.translate(mx,my); ctx.scale(2, 2);
+  const _ms=entityScale();ctx.save();ctx.translate(mx,my); ctx.scale(_ms,_ms);
   
   ctx.strokeStyle='#a67c52';ctx.lineWidth=5;ctx.lineCap='round';
   ctx.beginPath();ctx.moveTo(14*f,10);ctx.bezierCurveTo(36*f,2,42*f,20,32*f,30);ctx.stroke();
@@ -2008,7 +2033,7 @@ function drawDarts(){
     d.trail.forEach((p,i)=>{const t=(i+1)/d.trail.length;ctx.globalAlpha=t*.3;ctx.fillStyle='#5B9FFF';ctx.beginPath();ctx.arc(p.x-d.x,p.y-d.y,3*t,0,Math.PI*2);ctx.fill();});
     ctx.globalAlpha=1;
     ctx.fillStyle='rgba(91,159,255,.35)';ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#5B9FFF';ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#5B9FFF';ctx.beginPath();ctx.arc(0,0,5*balloonScale(),0,Math.PI*2);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(-1.5,-1.5,1.8,0,Math.PI*2);ctx.fill();
     ctx.restore();
   });
