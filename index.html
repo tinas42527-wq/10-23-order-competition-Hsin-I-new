@@ -47,6 +47,9 @@ body{background:#0f0c29;font-family:'Nunito',sans-serif;display:flex;height:100v
 .hbtn:hover{background:rgba(255,255,255,0.15)}
 .hbtn.admin-btn{background:rgba(255,215,0,0.15);border-color:#FFD700;color:#FFD700}
 .hbtn.admin-btn:hover{background:rgba(255,215,0,0.3)}
+.hbtn.teacher-link{background:#FFD700;border-color:#FFD700;color:#241a00;text-decoration:none;display:inline-flex;align-items:center;font-weight:900}
+.hbtn.teacher-link:hover{background:#ffe45c}
+.teacher-open{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.35}
 
 #cv-wrap{flex:1;position:relative;overflow:hidden}
 canvas{display:block;width:100%;height:100%}
@@ -346,6 +349,7 @@ button,select,input{touch-action:manipulation}
       <div class="hv" id="team-hud"><span class="hl">NOW PLAYING</span><span id="team-hud-name"></span></div>
       <div id="team-board"></div>
       <div id="pause-bar">
+        <a class="hbtn teacher-link" href="./teacher.html">👩‍🏫 老師工具</a>
         <button class="hbtn" id="panel-toggle" onclick="togglePanel()" aria-expanded="true">⚙️ 設定</button>
         <button class="hbtn" id="pp-btn" onclick="togglePause()">⏸ 暫停</button>
         <button class="hbtn" onclick="panelReset()">🔄 重置</button>
@@ -434,58 +438,18 @@ button,select,input{touch-action:manipulation}
       </label>
     </div>
 
-    <div class="pt" style="padding-top:10px">👩‍🏫 老師工具：班級與成績</div>
+    <div class="pt" style="padding-top:10px">👩‍🏫 老師工具</div>
     <div class="ps teacher-box">
-      <div class="pl">班級（可建立多個班級，自動保存）</div>
-      <div class="teacher-row">
-        <select id="teacher-class-sel" onchange="teacherSelectClass(this.value)" aria-label="選擇班級"></select>
-      </div>
-      <div class="teacher-row">
-        <input type="text" id="teacher-new-class" placeholder="新班級名稱，例如：三年甲班">
-        <button class="pbtn" style="width:auto;margin-top:0;padding:7px 10px" onclick="teacherAddClass()">＋新增</button>
-      </div>
-      <div class="teacher-grid">
-        <button class="pbtn" onclick="teacherRenameClass()">✏️ 改班級名</button>
-        <button class="pbtn teacher-danger" onclick="teacherDeleteClass()">🗑️ 刪除班級</button>
-      </div>
-      <div class="pl" style="margin-top:8px">雲端同步代碼（不同老師請用不同代碼）</div>
-      <div class="teacher-row">
-        <input type="text" id="teacher-sync-code" placeholder="default" onchange="teacherSetSyncCode(this.value)">
-        <button class="pbtn" style="width:auto;margin-top:0;padding:7px 10px" onclick="teacherLoadCloud(true)">☁️ 同步</button>
-      </div>
-      <p class="teacher-note" id="teacher-sync-note">名單與成績會先存在這台裝置；雲端可用時也會同步。請勿使用容易猜到的代碼。</p>
-
-      <div class="pl" style="margin-top:8px">貼上學生姓名（一行一位，或用逗號分隔）</div>
-      <textarea id="teacher-names" placeholder="王小明&#10;陳小華&#10;林小美"></textarea>
-      <div class="teacher-grid">
-        <button class="pbtn" onclick="teacherSaveRoster()">💾 保存名單</button>
-        <button class="pbtn" onclick="teacherClearScores()">↺ 清除成績</button>
-      </div>
-
-      <div class="pl" style="margin-top:10px">隨機分組</div>
-      <div class="teacher-row">
-        <select id="teacher-group-mode" onchange="teacherGroupModeChanged()">
-          <option value="count">依組數分組</option>
-          <option value="size">依每組人數</option>
-        </select>
-        <input type="number" id="teacher-group-value" min="1" max="50" value="4" style="flex:0 0 76px">
-      </div>
-      <div class="teacher-grid">
-        <button class="pbtn" onclick="teacherRandomGroups()">🎲 隨機分組</button>
-        <button class="pbtn" onclick="teacherApplyGroupsToTeam()">🏆 套用到組別對抗</button>
-      </div>
-      <div id="teacher-groups" class="teacher-groups"></div>
-
+      <a class="pbtn teacher-open" href="./teacher.html">👩‍🏫 開啟老師工具（班級／分組／成績）</a>
       <div class="pl" style="margin-top:10px">目前上場學生（遊戲結束自動加分）</div>
       <select id="teacher-current-player" onchange="teacherSetCurrentPlayer(this.value)"></select>
       <button class="pbtn" onclick="teacherManualRecord()">➕ 把目前分數加給這位學生</button>
-      <p class="teacher-note">每局只會記錄一次；若老師提早結束，也可按上方按鈕補登目前分數。</p>
-
-      <div class="pl" style="margin-top:10px">成績彙整</div>
-      <div id="teacher-summary"></div>
-      <div class="teacher-grid" style="margin-top:6px">
-        <button class="pbtn" onclick="teacherExportCsv()">⬇️ 匯出 CSV</button>
-        <button class="pbtn" onclick="teacherPrintSummary()">🖨️ 列印／PDF</button>
+      <p class="teacher-note" id="teacher-sync-note">名單與分組請到老師工具頁設定。</p>
+      <!-- hidden anchors kept for shared teacher code -->
+      <div style="display:none">
+        <select id="teacher-class-sel"></select><input id="teacher-new-class"><input id="teacher-sync-code">
+        <textarea id="teacher-names"></textarea><select id="teacher-group-mode"><option value="count">依組數</option><option value="size">依人數</option></select>
+        <input id="teacher-group-value" type="number" value="4"><div id="teacher-groups"></div><div id="teacher-summary"></div>
       </div>
     </div>
     <div class="pt" style="padding-top:10px">🏆 組別對抗</div>
@@ -2601,6 +2565,8 @@ function initTeacherTools() {
 rebuildCategoryPills();
 updStats();
 initTeacherTools();
+window.addEventListener('pageshow',()=>{teacherState=teacherLoadLocal();teacherRender();teacherLoadCloud(false);});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){teacherState=teacherLoadLocal();teacherRender();}});
 draw();
 </script>
 </body>
